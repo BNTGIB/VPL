@@ -61,17 +61,27 @@ namespace BT_LAB1
         bool isAdding = false;
         bool isEdit = false;
 
-        int newest = 0;
+        // int newest = 0;
         private string New_ID()
         {
-            string result = "SP";
-            newest++;
-            if (newest < 100) result += "0";
-            if (newest < 10) result += "0";
-            result += newest.ToString();
-            return result;
+            string query = """
+        SELECT MAX(CAST(SUBSTRING(MaSP, 3, LEN(MaSP)) AS INT))
+        FROM SANPHAM
+        WHERE MaSP LIKE 'SP%' AND ISNUMERIC(SUBSTRING(MaSP, 3, LEN(MaSP))) = 1
+        """;
+
+            DataTable dt = SqlHelper.Query_Select(query);
+            int maxNumber = 0;
+
+            if (dt.Rows.Count > 0 && dt.Rows[0][0] != DBNull.Value)
+            {
+                maxNumber = Convert.ToInt32(dt.Rows[0][0]);
+            }
+
+            int nextNumber = maxNumber + 1;
+            return $"SP{nextNumber:D3}";
         }
-//  LOAD
+        //  LOAD
         private void loadGrid()
         {
             string queryCommand = """
@@ -139,7 +149,7 @@ namespace BT_LAB1
                         int n = SqlHelper.Query_NonQuery(queryCommand,
                             new SqlParameter { ParameterName = "@id", Value = TB_ID.Text.Trim() },
                             new SqlParameter { ParameterName = "@TenSp", Value = TB_Name.Text.Trim() },
-                            new SqlParameter { ParameterName = "@DonGia", Value = Convert.ToInt64(TB_Price.Text.Trim()) },
+                            new SqlParameter { ParameterName = "@DonGia", Value = Convert.ToDecimal(TB_Price.Text.Trim()) },
                             new SqlParameter { ParameterName = "@Soluong", Value = Convert.ToInt64(TB_SL.Text) },
                             new SqlParameter { ParameterName = "@dvt", Value = comboBox_dvt.SelectedItem.ToString() }
                             );
@@ -173,7 +183,7 @@ namespace BT_LAB1
                                 MaSP = @id
                             """;
             int n = SqlHelper.Query_NonQuery(queryCommand,
-                new SqlParameter { ParameterName = "@id", Value = TB_ID.Text.Trim() });
+                new SqlParameter { ParameterName = "@id", Value = ID.Trim() });
             if (n > 0)
             {
                 MessageBox.Show("Xoá sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -185,7 +195,7 @@ namespace BT_LAB1
         //DELETE_CLICK
         private void BTN_delete_Click(object sender, EventArgs e)
         {
-            if (DGB_sanpham.SelectedRows.Count >= 0)
+            if (DGB_sanpham.SelectedRows.Count > 0)
             {
                 foreach (DataGridViewRow row in DGB_sanpham.SelectedRows)
                 {
@@ -230,17 +240,17 @@ namespace BT_LAB1
                         string queryCommand = """
                             UPDATE SANPHAM
                             SET
-                                TenSP = @TenSp
-                                DonGia = @DonGia
-                                SL = @Soluong
-                                DVT = @dvt
+                                TenSP = @TenSp,
+                                DonGia = @DonGia,
+                                SL = @Soluong,
+                                DVT = @dvt,
                             WHERE
                                 MaSP = @id
                             """;
                         int n = SqlHelper.Query_NonQuery(queryCommand,
                             new SqlParameter { ParameterName = "@id", Value = TB_ID.Text.Trim() },
                             new SqlParameter { ParameterName = "@TenSp", Value = TB_Name.Text.Trim() },
-                            new SqlParameter { ParameterName = "@DonGi", Value = Convert.ToInt64(TB_Price.Text.Trim()) },
+                            new SqlParameter { ParameterName = "@DonGia", Value = Convert.ToDecimal(TB_Price.Text.Trim()) },
                             new SqlParameter { ParameterName = "@Soluong", Value = Convert.ToInt64(TB_SL.Text) },
                             new SqlParameter { ParameterName = "@dvt", Value = comboBox_dvt.SelectedItem.ToString() }
                             );
@@ -281,7 +291,10 @@ namespace BT_LAB1
         private void TB_find_TextChanged(object sender, EventArgs e)
         {
             if (TB_find.Text == "")
+            {
                 LB_getID.Visible = true;
+                loadGrid();
+            }
             else
                 LB_getID.Visible = false;
         }
@@ -291,7 +304,10 @@ namespace BT_LAB1
             if (e.RowIndex >= 0 && !isEdit)
             {
                 DataGridViewRow row = DGB_sanpham.Rows[e.RowIndex];
-                TB_ID.Text = row.Cells["MaSP"].Value.ToString();
+
+                if (!isAdding) 
+                    TB_ID.Text = row.Cells["MaSP"].Value.ToString();
+                    
                 TB_Name.Text = row.Cells["TenSP"].Value.ToString();
                 TB_Price.Text = row.Cells["DonGia"].Value.ToString();
                 TB_SL.Text = row.Cells["SL"].Value.ToString();
