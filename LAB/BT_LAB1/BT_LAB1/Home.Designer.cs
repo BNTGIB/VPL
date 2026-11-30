@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             TB_ID = new TextBox();
             TB_SL = new TextBox();
             label1 = new Label();
@@ -178,14 +178,14 @@
             DGB_sanpham.AllowUserToResizeRows = false;
             DGB_sanpham.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DGB_sanpham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            DGB_sanpham.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            DGB_sanpham.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             DGB_sanpham.ColumnHeadersHeight = 29;
             DGB_sanpham.Columns.AddRange(new DataGridViewColumn[] { MaSP, TenSP, DonGia, SL, DVT });
             DGB_sanpham.Location = new Point(12, 263);
@@ -301,11 +301,11 @@
             LB_getID.Font = new Font("Segoe UI", 7.8F, FontStyle.Italic, GraphicsUnit.Point, 0);
             LB_getID.Location = new Point(394, 219);
             LB_getID.Name = "LB_getID";
-            LB_getID.Size = new Size(101, 17);
+            LB_getID.Size = new Size(193, 17);
             LB_getID.TabIndex = 22;
-            LB_getID.Text = "Nhập ID cần tìm";
+            LB_getID.Text = "Nhập ID / Tên sản phẩm cần tìm";
             // 
-            // Form2
+            // Home
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -330,7 +330,7 @@
             Controls.Add(label1);
             Controls.Add(TB_SL);
             Controls.Add(TB_ID);
-            Name = "Form2";
+            Name = "Home";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form2";
             Load += Form2_Load;

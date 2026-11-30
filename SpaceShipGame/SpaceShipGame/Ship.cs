@@ -23,7 +23,7 @@ namespace SpaceShipGame
             x_left = x_right = 0;
             y_up = y_down = 0;
             HP = 100;
-            Energy = 20;
+            Energy = 15;
             count_Down = 0;
             Score = 0;
         }
