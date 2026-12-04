@@ -29,19 +29,22 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             ToDoList_label = new Label();
             dataGridView1 = new DataGridView();
             stt = new DataGridViewTextBoxColumn();
+            ID = new DataGridViewTextBoxColumn();
             tittle = new DataGridViewTextBoxColumn();
             description = new DataGridViewTextBoxColumn();
             check = new DataGridViewCheckBoxColumn();
             textBox_description = new TextBox();
             label2 = new Label();
-            button1 = new Button();
+            button_add = new Button();
             label1 = new Label();
             textBox_tittle = new TextBox();
+            button_delete = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -72,15 +75,16 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { stt, tittle, description, check });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { stt, ID, tittle, description, check });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = SystemColors.Window;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridView1.GridColor = Color.Ivory;
             dataGridView1.Location = new Point(12, 284);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersVisible = false;
@@ -89,6 +93,7 @@
             dataGridView1.Size = new Size(901, 426);
             dataGridView1.TabIndex = 1;
             dataGridView1.CellFormatting += dataGridView1_CellFormatting;
+            dataGridView1.Click += dataGridView1_Click;
             // 
             // stt
             // 
@@ -99,6 +104,16 @@
             stt.MinimumWidth = 6;
             stt.Name = "stt";
             stt.Width = 60;
+            // 
+            // ID
+            // 
+            ID.DataPropertyName = "ID";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            ID.DefaultCellStyle = dataGridViewCellStyle3;
+            ID.HeaderText = "-ID-";
+            ID.MinimumWidth = 6;
+            ID.Name = "ID";
+            ID.Width = 60;
             // 
             // tittle
             // 
@@ -146,17 +161,19 @@
             label2.TabIndex = 5;
             label2.Text = "Description:";
             // 
-            // button1
+            // button_add
             // 
-            button1.Enabled = false;
-            button1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(557, 127);
-            button1.Name = "button1";
-            button1.Size = new Size(208, 77);
-            button1.TabIndex = 6;
-            button1.Text = "Add ToDo";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            button_add.BackColor = SystemColors.Highlight;
+            button_add.Enabled = false;
+            button_add.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_add.ForeColor = SystemColors.ControlText;
+            button_add.Location = new Point(567, 100);
+            button_add.Name = "button_add";
+            button_add.Size = new Size(169, 58);
+            button_add.TabIndex = 6;
+            button_add.Text = "Add ToDo";
+            button_add.UseVisualStyleBackColor = false;
+            button_add.Click += button_add_Click;
             // 
             // label1
             // 
@@ -176,12 +193,26 @@
             textBox_tittle.TabIndex = 4;
             textBox_tittle.TextChanged += textBox_tittle_TextChanged;
             // 
+            // button_delete
+            // 
+            button_delete.BackColor = Color.WhiteSmoke;
+            button_delete.Enabled = false;
+            button_delete.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_delete.Location = new Point(567, 183);
+            button_delete.Name = "button_delete";
+            button_delete.Size = new Size(169, 57);
+            button_delete.TabIndex = 7;
+            button_delete.Text = "Delete ToDo";
+            button_delete.UseVisualStyleBackColor = false;
+            button_delete.Click += button_delete_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(925, 722);
-            Controls.Add(button1);
+            Controls.Add(button_delete);
+            Controls.Add(button_add);
             Controls.Add(label2);
             Controls.Add(textBox_tittle);
             Controls.Add(textBox_description);
@@ -189,6 +220,7 @@
             Controls.Add(dataGridView1);
             Controls.Add(ToDoList_label);
             Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -201,10 +233,12 @@
         private DataGridView dataGridView1;
         private TextBox textBox_description;
         private Label label2;
-        private Button button1;
+        private Button button_add;
         private Label label1;
         private TextBox textBox_tittle;
+        private Button button_delete;
         private DataGridViewTextBoxColumn stt;
+        private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn tittle;
         private DataGridViewTextBoxColumn description;
         private DataGridViewCheckBoxColumn check;
