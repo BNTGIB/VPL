@@ -28,19 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             ToDoList_label = new Label();
             dataGridView1 = new DataGridView();
+            stt = new DataGridViewTextBoxColumn();
+            tittle = new DataGridViewTextBoxColumn();
+            description = new DataGridViewTextBoxColumn();
+            check = new DataGridViewCheckBoxColumn();
             textBox_description = new TextBox();
             label2 = new Label();
             button1 = new Button();
             label1 = new Label();
             textBox_tittle = new TextBox();
-            textBox_stt = new TextBox();
-            label3 = new Label();
-            STT = new DataGridViewTextBoxColumn();
-            Tittle = new DataGridViewTextBoxColumn();
-            Description = new DataGridViewTextBoxColumn();
-            Done = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -56,17 +57,75 @@
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowDrop = true;
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AllowUserToResizeRows = false;
             dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { STT, Tittle, Description, Done });
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { stt, tittle, description, check });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridView1.Location = new Point(12, 284);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(901, 426);
             dataGridView1.TabIndex = 1;
+            dataGridView1.CellFormatting += dataGridView1_CellFormatting;
+            // 
+            // stt
+            // 
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Font = new Font("Microsoft Sans Serif", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            stt.DefaultCellStyle = dataGridViewCellStyle2;
+            stt.HeaderText = "STT";
+            stt.MinimumWidth = 6;
+            stt.Name = "stt";
+            stt.Width = 60;
+            // 
+            // tittle
+            // 
+            tittle.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            tittle.DataPropertyName = "tittle";
+            tittle.FillWeight = 150F;
+            tittle.HeaderText = "Tittle";
+            tittle.MinimumWidth = 6;
+            tittle.Name = "tittle";
+            // 
+            // description
+            // 
+            description.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            description.DataPropertyName = "description";
+            description.FillWeight = 200F;
+            description.HeaderText = "Description";
+            description.MinimumWidth = 6;
+            description.Name = "description";
+            description.ReadOnly = true;
+            // 
+            // check
+            // 
+            check.DataPropertyName = "check";
+            check.HeaderText = "Checked";
+            check.MinimumWidth = 6;
+            check.Name = "check";
+            check.Width = 125;
             // 
             // textBox_description
             // 
@@ -91,7 +150,7 @@
             // 
             button1.Enabled = false;
             button1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(563, 166);
+            button1.Location = new Point(557, 127);
             button1.Name = "button1";
             button1.Size = new Size(208, 77);
             button1.TabIndex = 6;
@@ -117,65 +176,11 @@
             textBox_tittle.TabIndex = 4;
             textBox_tittle.TextChanged += textBox_tittle_TextChanged;
             // 
-            // textBox_stt
-            // 
-            textBox_stt.Enabled = false;
-            textBox_stt.Location = new Point(596, 100);
-            textBox_stt.Name = "textBox_stt";
-            textBox_stt.Size = new Size(175, 27);
-            textBox_stt.TabIndex = 8;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(543, 100);
-            label3.Name = "label3";
-            label3.Size = new Size(52, 28);
-            label3.TabIndex = 7;
-            label3.Text = "STT:";
-            // 
-            // STT
-            // 
-            STT.FillWeight = 50F;
-            STT.HeaderText = "STT";
-            STT.MinimumWidth = 6;
-            STT.Name = "STT";
-            STT.ReadOnly = true;
-            STT.Width = 50;
-            // 
-            // Tittle
-            // 
-            Tittle.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            Tittle.HeaderText = "Tittle";
-            Tittle.MinimumWidth = 6;
-            Tittle.Name = "Tittle";
-            Tittle.ReadOnly = true;
-            Tittle.Width = 250;
-            // 
-            // Description
-            // 
-            Description.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Description.HeaderText = "Description";
-            Description.MinimumWidth = 6;
-            Description.Name = "Description";
-            Description.ReadOnly = true;
-            // 
-            // Done
-            // 
-            Done.HeaderText = "Done";
-            Done.MinimumWidth = 6;
-            Done.Name = "Done";
-            Done.ReadOnly = true;
-            Done.Width = 80;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(925, 722);
-            Controls.Add(textBox_stt);
-            Controls.Add(label3);
             Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(textBox_tittle);
@@ -199,11 +204,9 @@
         private Button button1;
         private Label label1;
         private TextBox textBox_tittle;
-        private TextBox textBox_stt;
-        private Label label3;
-        private DataGridViewTextBoxColumn STT;
-        private DataGridViewTextBoxColumn Tittle;
-        private DataGridViewTextBoxColumn Description;
-        private DataGridViewCheckBoxColumn Done;
+        private DataGridViewTextBoxColumn stt;
+        private DataGridViewTextBoxColumn tittle;
+        private DataGridViewTextBoxColumn description;
+        private DataGridViewCheckBoxColumn check;
     }
 }
