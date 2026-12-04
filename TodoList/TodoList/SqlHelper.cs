@@ -34,8 +34,8 @@ namespace TodoList
                 (
                     ID      INT IDENTITY  PRIMARY KEY,
                     Tittle  nvarchar(100)    Not null,
-                    Description nvarchar(300) Not null,
-                    Check   INT             Not null default 0
+                    Descrip nvarchar(300) Not null,
+                    Checked INT             Not null default 0
                 );
                 """;
             using var seedCmd = new SqlCommand(seed, conn);
