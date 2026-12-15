@@ -327,7 +327,7 @@
             Controls.Add(TB_ID);
             Name = "Home";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form2";
+            Text = "Home";
             Load += Form2_Load;
             ((System.ComponentModel.ISupportInitialize)DGB_sanpham).EndInit();
             ResumeLayout(false);

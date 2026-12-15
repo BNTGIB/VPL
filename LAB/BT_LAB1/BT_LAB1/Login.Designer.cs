@@ -122,7 +122,7 @@
             signlink.Size = new Size(100, 23);
             signlink.TabIndex = 0;
             // 
-            // Form1
+            // Login
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -136,9 +136,9 @@
             Controls.Add(label1);
             Controls.Add(TBpassword);
             Controls.Add(TBusername);
-            Name = "Form1";
+            Name = "Login";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Login";
             Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
