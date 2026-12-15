@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|solutionrelative:bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|solutionrelative:bt_lab1\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|solutionrelative:bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\BT_LAB1.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,17 +42,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 247,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Home.cs",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs",
               "RelativeDocumentMoniker": "BT_LAB1\\Home.cs",
-              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs",
-              "RelativeToolTip": "BT_LAB1\\Home.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAqwCoBAABGAAAAAAAAAA==",
+              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs*",
+              "RelativeToolTip": "BT_LAB1\\Home.cs*",
+              "ViewState": "AgIAAMcAAAAAAAAAAAAqwNIAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-04T04:38:50.781Z",
               "IsPinned": true,
@@ -86,14 +86,14 @@
               "RelativeDocumentMoniker": "BT_LAB1\\Detail.cs",
               "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Detail.cs*",
               "RelativeToolTip": "BT_LAB1\\Detail.cs*",
-              "ViewState": "AgIAABUAAAAAAAAAAAAswCUAAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAswG4AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T04:30:21.652Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Detail.cs [Design]",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Detail.cs",
               "RelativeDocumentMoniker": "BT_LAB1\\Detail.cs",
@@ -109,8 +109,8 @@
               "Title": "Home.cs [Design]",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs",
               "RelativeDocumentMoniker": "BT_LAB1\\Home.cs",
-              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs [Design]",
-              "RelativeToolTip": "BT_LAB1\\Home.cs [Design]",
+              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs [Design]*",
+              "RelativeToolTip": "BT_LAB1\\Home.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T03:22:55.534Z",
               "EditorCaption": " [Design]"

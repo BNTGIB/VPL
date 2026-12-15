@@ -208,7 +208,7 @@ namespace BT_LAB1
 
             if (!isEdit)
             {
-                MessageBox.Show("Nhập thông tin muốn thay đổi!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Nhập thông tin muốn sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isEdit = true;
                 LockAllButtonExcept(BTN_Change);
                 UnLock_TextBox();

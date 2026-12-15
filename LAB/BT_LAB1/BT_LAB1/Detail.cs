@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,6 +12,7 @@ namespace BT_LAB1
     public partial class Detail : Form
     {
         SanPham SP;
+        bool IsUpdate = false;
         public Detail(DataGridViewRow row)
         {
             InitializeComponent();
@@ -62,6 +64,55 @@ namespace BT_LAB1
 
             LoadItem();
             Lock_TextBox();
+        }
+
+        private void BTN_Change_Click(object sender, EventArgs e)
+        {
+            if (IsUpdate)
+            {
+                int cout_Null = 0;
+                if (textBox_TenSP.Text == "") cout_Null++;
+                if (textBox_DonGia.Text == "") cout_Null++;
+                if (textBox_SL.Text == "") cout_Null++;
+
+                if (cout_Null > 0)
+                {
+                    MessageBox.Show("Vui lòng không để trống thông tin!", "Thông báo!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                else
+                {
+                    try
+                    {
+                        SP = new SanPham
+                        {
+                            MaSP = textBox_MaSP.Text,
+                            TenSP = textBox_TenSP.Text.Trim(),
+                            DonGia = textBox_DonGia.Text.Trim(),
+                            SL = Convert.ToInt32(textBox_SL.Text.Trim()),
+                            DVT = comboBox_DVT.SelectedItem.ToString()
+                        };
+                        bool executeSuccess = QuanlySanpham.UpdateItem(SP);
+                        if (executeSuccess)
+                            MessageBox.Show("Sửa sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        else
+                            MessageBox.Show("Sửa sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LoadItem();
+                    }
+                    catch (SqlException ex)
+                    {
+                        MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                Lock_TextBox();
+                IsUpdate = false;
+            }
+            else
+            {
+                MessageBox.Show("Nhập thông tin muốn sửa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                IsUpdate = true;
+                UnLock_TextBox();
+            }
         }
     }
 }

@@ -135,7 +135,7 @@
             label_BIGTITLE.Font = new Font("Segoe UI Semibold", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label_BIGTITLE.Location = new Point(0, 0);
             label_BIGTITLE.Name = "label_BIGTITLE";
-            label_BIGTITLE.Size = new Size(800, 92);
+            label_BIGTITLE.Size = new Size(754, 92);
             label_BIGTITLE.TabIndex = 10;
             label_BIGTITLE.Text = "SPXXX - NAMEofSP";
             label_BIGTITLE.TextAlign = ContentAlignment.MiddleCenter;
@@ -144,13 +144,14 @@
             // 
             BTN_Change.BackColor = Color.White;
             BTN_Change.Font = new Font("Segoe UI Semibold", 14F, FontStyle.Bold);
-            BTN_Change.Location = new Point(317, 472);
-            BTN_Change.Margin = new Padding(0, 0, 0, 0);
+            BTN_Change.Location = new Point(300, 470);
+            BTN_Change.Margin = new Padding(0);
             BTN_Change.Name = "BTN_Change";
             BTN_Change.Size = new Size(154, 48);
             BTN_Change.TabIndex = 12;
             BTN_Change.Text = "Cập nhật";
             BTN_Change.UseVisualStyleBackColor = false;
+            BTN_Change.Click += BTN_Change_Click;
             // 
             // LB_VND
             // 
@@ -168,7 +169,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 547);
+            ClientSize = new Size(754, 547);
             Controls.Add(LB_VND);
             Controls.Add(BTN_Change);
             Controls.Add(label_BIGTITLE);
