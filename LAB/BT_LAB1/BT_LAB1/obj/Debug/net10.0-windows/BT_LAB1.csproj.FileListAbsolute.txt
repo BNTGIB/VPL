@@ -59,3 +59,4 @@ D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\bin\Debug\net10.0-windows\runtimes\win-arm64\nativ
 D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\bin\Debug\net10.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\bin\Debug\net10.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\BT_LAB1.csproj.AssemblyReference.cache
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\BT_LAB1.Detail.resources

@@ -41,9 +41,16 @@ namespace BT_LAB1
             TB_Name.ReadOnly = true;
             TB_Price.ReadOnly = true;
             TB_SL.ReadOnly = true;
-            TB_DVT.ReadOnly = true;
-            TB_DVT.Visible = true;
+            comboBox_dvt.Enabled = false;
         }
+        private void UnLock_TextBox()
+        {
+            TB_Name.ReadOnly = false;
+            TB_Price.ReadOnly = false;
+            TB_SL.ReadOnly = false;
+            comboBox_dvt.Enabled = true;
+        }
+
         //CLEAR_TEXT_BOX
         private void Clear_TextBox()
         {
@@ -51,8 +58,6 @@ namespace BT_LAB1
             TB_Name.Text = "";
             TB_Price.Text = "";
             TB_SL.Text = "";
-            TB_DVT.Text = "";
-            TB_DVT.Text = "";
         }
         //BUTTON
         private void LockAllButtonExcept(Button bt)
@@ -84,7 +89,7 @@ namespace BT_LAB1
                 DGB_sanpham.DataSource = QuanlySanpham.GetAll();
                 DGB_sanpham.ClearSelection();
             }
-            
+
             catch (SqlException ex)
             {
                 MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -114,10 +119,7 @@ namespace BT_LAB1
                 MessageBox.Show("Nhập thông tin sản phẩm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isAdding = true;
                 LockAllButtonExcept(BTN_add);
-                TB_Name.ReadOnly = false;
-                TB_Price.ReadOnly = false;
-                TB_SL.ReadOnly = false;
-                TB_DVT.Visible = false;
+                UnLock_TextBox();
 
                 TB_ID.Text = QuanlySanpham.NewID();
                 TB_Name.Text = TB_Price.Text = TB_SL.Text = "";
@@ -125,7 +127,6 @@ namespace BT_LAB1
             }
             else
             {
-                TB_DVT.Text = comboBox_dvt.SelectedItem.ToString();
                 int cout_Null = 0;
                 if (TB_Name.Text == "") cout_Null++;
                 if (TB_Price.Text == "") cout_Null++;
@@ -194,7 +195,7 @@ namespace BT_LAB1
             {
                 foreach (DataGridViewRow row in DGB_sanpham.SelectedRows)
                 {
-                    DeleteItem(row.Cells[0].Value.ToString());
+                    DeleteItem(row.Cells["MaSP"].Value.ToString());
                 }
                 loadGrid();
             }
@@ -210,15 +211,11 @@ namespace BT_LAB1
                 MessageBox.Show("Nhập thông tin muốn thay đổi!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isEdit = true;
                 LockAllButtonExcept(BTN_Change);
-                TB_Name.ReadOnly = false;
-                TB_Price.ReadOnly = false;
-                TB_SL.ReadOnly = false;
-                TB_DVT.Visible = false;
+                UnLock_TextBox();
                 BTN_Change.BackColor = SystemColors.ActiveCaption;
             }
             else
             {
-                TB_DVT.Text = comboBox_dvt.SelectedItem!.ToString();
                 int cout_Null = 0;
                 if (TB_Name.Text == "") cout_Null++;
                 if (TB_Price.Text == "") cout_Null++;
@@ -286,13 +283,24 @@ namespace BT_LAB1
             if (e.RowIndex >= 0 && !isEdit && !isAdding)
             {
                 DataGridViewRow row = DGB_sanpham.Rows[e.RowIndex];
-                    
+
                 TB_ID.Text = row.Cells["MaSP"].Value.ToString();
                 TB_Name.Text = row.Cells["TenSP"].Value.ToString();
                 TB_Price.Text = row.Cells["DonGia"].Value.ToString();
                 TB_SL.Text = row.Cells["SL"].Value.ToString();
-                TB_DVT.Text = row.Cells["DVT"].Value.ToString();
                 comboBox_dvt.SelectedItem = row.Cells["DVT"].Value.ToString();
+            }
+        }
+
+        private void BTN_Detail_Click(object sender, EventArgs e)
+        {
+            if (DGB_sanpham.SelectedRows.Count > 0)
+            {
+                Detail detail = new Detail(DGB_sanpham.SelectedRows[0]);
+                Hide();
+                detail.ShowDialog();
+                Show();
+                loadGrid();
             }
         }
     }

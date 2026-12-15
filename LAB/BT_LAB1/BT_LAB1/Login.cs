@@ -34,8 +34,8 @@ namespace BT_LAB1
                     {
                         //MessageBox.Show("Đăng nhập thành công!");
                         Hide();
-                        Home form2 = new Home();
-                        form2.ShowDialog();
+                        Home home = new Home();
+                        home.ShowDialog();
                         Show();
                     }
                     else

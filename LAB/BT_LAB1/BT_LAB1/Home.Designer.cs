@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             TB_ID = new TextBox();
             TB_SL = new TextBox();
             label1 = new Label();
@@ -51,8 +51,8 @@
             TB_Price = new TextBox();
             LB_dvt = new Label();
             comboBox_dvt = new ComboBox();
-            TB_DVT = new TextBox();
             LB_VND = new Label();
+            BTN_Detail = new Button();
             ((System.ComponentModel.ISupportInitialize)DGB_sanpham).BeginInit();
             SuspendLayout();
             // 
@@ -181,14 +181,14 @@
             DGB_sanpham.AllowUserToResizeRows = false;
             DGB_sanpham.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DGB_sanpham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            DGB_sanpham.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            DGB_sanpham.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             DGB_sanpham.ColumnHeadersHeight = 29;
             DGB_sanpham.Columns.AddRange(new DataGridViewColumn[] { MaSP, TenSP, DonGia, SL, DVT });
             DGB_sanpham.Location = new Point(12, 263);
@@ -197,7 +197,7 @@
             DGB_sanpham.RowHeadersVisible = false;
             DGB_sanpham.RowHeadersWidth = 51;
             DGB_sanpham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            DGB_sanpham.Size = new Size(946, 447);
+            DGB_sanpham.Size = new Size(946, 412);
             DGB_sanpham.TabIndex = 14;
             DGB_sanpham.CellClick += DGB_sanpham_CellClick;
             // 
@@ -279,14 +279,6 @@
             comboBox_dvt.Size = new Size(215, 28);
             comboBox_dvt.TabIndex = 19;
             // 
-            // TB_DVT
-            // 
-            TB_DVT.Location = new Point(116, 164);
-            TB_DVT.Name = "TB_DVT";
-            TB_DVT.ReadOnly = true;
-            TB_DVT.Size = new Size(215, 27);
-            TB_DVT.TabIndex = 20;
-            // 
             // LB_VND
             // 
             LB_VND.AutoSize = true;
@@ -297,13 +289,25 @@
             LB_VND.TabIndex = 21;
             LB_VND.Text = "VND";
             // 
+            // BTN_Detail
+            // 
+            BTN_Detail.BackColor = Color.White;
+            BTN_Detail.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
+            BTN_Detail.Location = new Point(849, 681);
+            BTN_Detail.Name = "BTN_Detail";
+            BTN_Detail.Size = new Size(100, 35);
+            BTN_Detail.TabIndex = 22;
+            BTN_Detail.Text = "Chi Tiết";
+            BTN_Detail.UseVisualStyleBackColor = false;
+            BTN_Detail.Click += BTN_Detail_Click;
+            // 
             // Home
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(970, 722);
+            Controls.Add(BTN_Detail);
             Controls.Add(LB_VND);
-            Controls.Add(TB_DVT);
             Controls.Add(comboBox_dvt);
             Controls.Add(LB_dvt);
             Controls.Add(TB_Price);
@@ -354,7 +358,7 @@
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewTextBoxColumn SL;
         private DataGridViewTextBoxColumn DVT;
-        private TextBox TB_DVT;
         private Label LB_VND;
+        private Button BTN_Detail;
     }
 }
