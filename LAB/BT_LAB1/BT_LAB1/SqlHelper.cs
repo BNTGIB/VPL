@@ -78,13 +78,14 @@ namespace BT_LAB1
             seedCmd.ExecuteNonQuery();
         }
 
-        public static DataTable Query_Select(string query, params SqlParameter[] parameters)
+        public static DataTable Query_Select(string query, CommandType type = CommandType.Text, params SqlParameter[] parameters)
         {
             DataTable res = new DataTable();
 
             Sql_Connect();
 
             using var cmd = new SqlCommand(query, conn);
+            cmd.CommandType = type;
 
             if(parameters != null && parameters.Length>0)
                 cmd.Parameters.AddRange(parameters);
@@ -95,11 +96,12 @@ namespace BT_LAB1
             return res;
         }
 
-        public static int Query_NonQuery(string query, params SqlParameter[] parameters)
+        public static int Query_NonQuery(string query, CommandType type = CommandType.Text, params SqlParameter[] parameters)
         {
             Sql_Connect();
 
             using var cmd = new SqlCommand(query, conn);
+            cmd.CommandType = type;
             cmd.Parameters.AddRange(parameters);
 
             return cmd.ExecuteNonQuery();

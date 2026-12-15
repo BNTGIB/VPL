@@ -12,32 +12,29 @@ namespace BT_LAB1
 {
     public partial class Home : Form
     {
-        List<SanPham> listSp = new List<SanPham>();
         //SELECT_ITEM
-        private bool selectItem(string ID)
+        private bool selectItem(string text)
         {
-
-            string queryCommand = """
-                            SELECT MaSP, TenSP, SL, DonGia, DVT
-                            FROM SANPHAM
-                            WHERE
-                                MaSP = @text OR
-                                TenSP = @text
-                            """;
-
-            DataTable dt = SqlHelper.Query_Select(queryCommand, new SqlParameter { ParameterName = "@text", Value = ID.Trim() } ); 
-            
-            if (dt.Rows.Count > 0)
+            try
             {
-                DGB_sanpham.DataSource = dt;
-                return true;
+                DataTable dt = QuanlySanpham.SelectItem(text);
+                if (dt.Rows.Count > 0)
+                {
+                    DGB_sanpham.DataSource = dt;
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
-            else
+            catch (SqlException ex)
             {
+                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
-//LOCK_TEXT_BOX
+        //LOCK_TEXT_BOX
         private void Lock_TextBox()
         {
             TB_ID.ReadOnly = true;
@@ -57,40 +54,41 @@ namespace BT_LAB1
             TB_DVT.Text = "";
             TB_DVT.Text = "";
         }
+        //BUTTON
+        private void LockAllButtonExcept(Button bt)
+        {
+            BTN_add.Enabled = false;
+            BTN_Change.Enabled = false;
+            BTN_delete.Enabled = false;
+            BTN_find.Enabled = false;
 
+            bt.Enabled = true;
+        }
+        private void UnLockAllButton()
+        {
+            BTN_add.Enabled = true;
+            BTN_Change.Enabled = true;
+            BTN_delete.Enabled = true;
+            BTN_find.Enabled = true;
+        }
+        //
         bool isAdding = false;
         bool isEdit = false;
 
-        // int newest = 0;
-        private string New_ID()
-        {
-            string query = """
-        SELECT MAX(CAST(SUBSTRING(MaSP, 3, LEN(MaSP)) AS INT))
-        FROM SANPHAM
-        WHERE MaSP LIKE 'SP%' AND ISNUMERIC(SUBSTRING(MaSP, 3, LEN(MaSP))) = 1
-        """;
-
-            DataTable dt = SqlHelper.Query_Select(query);
-            int maxNumber = 0;
-
-            if (dt.Rows.Count > 0 && dt.Rows[0][0] != DBNull.Value)
-            {
-                maxNumber = Convert.ToInt32(dt.Rows[0][0]);
-            }
-
-            int nextNumber = maxNumber + 1;
-            return $"SP{nextNumber:D3}";
-        }
         //  LOAD
         private void loadGrid()
         {
-            string queryCommand = """
-                SELECT MaSP, TenSP, SL, DonGia, DVT
-                FROM SANPHAM
-                """;
-
-            DGB_sanpham.DataSource = null;
-            DGB_sanpham.DataSource = SqlHelper.Query_Select(queryCommand);
+            try
+            {
+                DGB_sanpham.DataSource = null;
+                DGB_sanpham.DataSource = QuanlySanpham.GetAll();
+                DGB_sanpham.ClearSelection();
+            }
+            
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
         public Home()
         {
@@ -115,12 +113,13 @@ namespace BT_LAB1
             {
                 MessageBox.Show("Nhập thông tin sản phẩm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isAdding = true;
+                LockAllButtonExcept(BTN_add);
                 TB_Name.ReadOnly = false;
                 TB_Price.ReadOnly = false;
                 TB_SL.ReadOnly = false;
                 TB_DVT.Visible = false;
 
-                TB_ID.Text = New_ID();
+                TB_ID.Text = QuanlySanpham.NewID();
                 TB_Name.Text = TB_Price.Text = TB_SL.Text = "";
                 BTN_add.BackColor = SystemColors.ActiveCaption;
             }
@@ -141,21 +140,16 @@ namespace BT_LAB1
                 {
                     try
                     {
-                        string queryCommand = """
-                            INSERT INTO SANPHAM (MaSP, TenSP, DonGia, SL, DVT)
-                            VALUES
-                                (@id, @TenSp, @DonGia, @Soluong, @dvt)
-                            """;
-                        int n = SqlHelper.Query_NonQuery(queryCommand,
-                            new SqlParameter { ParameterName = "@id", Value = TB_ID.Text.Trim() },
-                            new SqlParameter { ParameterName = "@TenSp", Value = TB_Name.Text.Trim() },
-                            new SqlParameter { ParameterName = "@DonGia", Value = Convert.ToDecimal(TB_Price.Text.Trim()) },
-                            new SqlParameter { ParameterName = "@Soluong", Value = Convert.ToInt64(TB_SL.Text) },
-                            new SqlParameter { ParameterName = "@dvt", Value = comboBox_dvt.SelectedItem.ToString() }
-                            );
+                        bool executeSuccess = QuanlySanpham.AddItem(new SanPham
+                        {
+                            MaSP = TB_ID.Text.Trim(),
+                            TenSP = TB_Name.Text,
+                            DonGia = TB_Price.Text,
+                            SL = Convert.ToInt32(TB_SL.Text.Trim()),
+                            DVT = comboBox_dvt.SelectedItem.ToString()
+                        });
 
-
-                        if (n > 0)
+                        if (executeSuccess)
                             MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         else
                             MessageBox.Show("Thêm sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -163,34 +157,35 @@ namespace BT_LAB1
                         loadGrid();
                         Lock_TextBox();
                     }
-                    catch (Exception ex)
+                    catch (SqlException ex)
                     {
                         MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
                 Lock_TextBox();
                 isAdding = false;
-                BTN_add.BackColor = SystemColors.Control;
+                UnLockAllButton();
+                BTN_add.BackColor = Color.White;
             }
         }
         //DELETE
         private void DeleteItem(string ID)
         {
-            listSp.RemoveAll(item => item.getMasp() == ID);
-            string queryCommand = """
-                            DELETE FROM SANPHAM
-                            WHERE
-                                MaSP = @id
-                            """;
-            int n = SqlHelper.Query_NonQuery(queryCommand,
-                new SqlParameter { ParameterName = "@id", Value = ID.Trim() });
-            if (n > 0)
+            try
             {
-                MessageBox.Show("Xoá sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Clear_TextBox();
+                bool executeSuccess = QuanlySanpham.DeleteItem(ID);
+                if (executeSuccess)
+                {
+                    MessageBox.Show("Xoá sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Clear_TextBox();
+                }
+                else
+                    MessageBox.Show("Xoá sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            else
-                MessageBox.Show("Xoá sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
         //DELETE_CLICK
         private void BTN_delete_Click(object sender, EventArgs e)
@@ -214,6 +209,7 @@ namespace BT_LAB1
             {
                 MessageBox.Show("Nhập thông tin muốn thay đổi!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isEdit = true;
+                LockAllButtonExcept(BTN_Change);
                 TB_Name.ReadOnly = false;
                 TB_Price.ReadOnly = false;
                 TB_SL.ReadOnly = false;
@@ -237,30 +233,18 @@ namespace BT_LAB1
                 {
                     try
                     {
-                        string queryCommand = """
-                            UPDATE SANPHAM
-                            SET
-                                TenSP = @TenSp,
-                                DonGia = @DonGia,
-                                SL = @Soluong,
-                                DVT = @dvt,
-                            WHERE
-                                MaSP = @id
-                            """;
-                        int n = SqlHelper.Query_NonQuery(queryCommand,
-                            new SqlParameter { ParameterName = "@id", Value = TB_ID.Text.Trim() },
-                            new SqlParameter { ParameterName = "@TenSp", Value = TB_Name.Text.Trim() },
-                            new SqlParameter { ParameterName = "@DonGia", Value = Convert.ToDecimal(TB_Price.Text.Trim()) },
-                            new SqlParameter { ParameterName = "@Soluong", Value = Convert.ToInt64(TB_SL.Text) },
-                            new SqlParameter { ParameterName = "@dvt", Value = comboBox_dvt.SelectedItem.ToString() }
-                            );
-
-
-                        if (n > 0)
+                        bool executeSuccess = QuanlySanpham.UpdateItem(new SanPham
+                        {
+                            MaSP = TB_ID.Text.Trim(),
+                            TenSP = TB_Name.Text,
+                            DonGia = TB_Price.Text,
+                            SL = Convert.ToInt32(TB_SL.Text.Trim()),
+                            DVT = comboBox_dvt.SelectedItem.ToString()
+                        });
+                        if (executeSuccess)
                             MessageBox.Show("Sửa sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         else
                             MessageBox.Show("Sửa sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                         loadGrid();
                     }
                     catch (SqlException ex)
@@ -269,8 +253,9 @@ namespace BT_LAB1
                     }
                 }
                 Lock_TextBox();
+                UnLockAllButton();
                 isEdit = false;
-                BTN_Change.BackColor = SystemColors.Control;
+                BTN_Change.BackColor = Color.White;
             }
         }
         //FIND
@@ -292,22 +277,17 @@ namespace BT_LAB1
         {
             if (TB_find.Text == "")
             {
-                LB_getID.Visible = true;
                 loadGrid();
             }
-            else
-                LB_getID.Visible = false;
         }
 
         private void DGB_sanpham_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && !isEdit)
+            if (e.RowIndex >= 0 && !isEdit && !isAdding)
             {
                 DataGridViewRow row = DGB_sanpham.Rows[e.RowIndex];
-
-                if (!isAdding) 
-                    TB_ID.Text = row.Cells["MaSP"].Value.ToString();
                     
+                TB_ID.Text = row.Cells["MaSP"].Value.ToString();
                 TB_Name.Text = row.Cells["TenSP"].Value.ToString();
                 TB_Price.Text = row.Cells["DonGia"].Value.ToString();
                 TB_SL.Text = row.Cells["SL"].Value.ToString();

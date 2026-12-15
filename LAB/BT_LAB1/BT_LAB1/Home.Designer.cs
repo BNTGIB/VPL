@@ -39,7 +39,7 @@
             BTN_add = new Button();
             BTN_delete = new Button();
             BTN_Change = new Button();
-            BNT_find = new Button();
+            BTN_find = new Button();
             TB_find = new TextBox();
             DGB_sanpham = new DataGridView();
             MaSP = new DataGridViewTextBoxColumn();
@@ -53,7 +53,6 @@
             comboBox_dvt = new ComboBox();
             TB_DVT = new TextBox();
             LB_VND = new Label();
-            LB_getID = new Label();
             ((System.ComponentModel.ISupportInitialize)DGB_sanpham).BeginInit();
             SuspendLayout();
             // 
@@ -121,47 +120,51 @@
             // 
             // BTN_add
             // 
+            BTN_add.BackColor = Color.White;
             BTN_add.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
             BTN_add.Location = new Point(19, 208);
             BTN_add.Name = "BTN_add";
             BTN_add.Size = new Size(100, 35);
             BTN_add.TabIndex = 9;
             BTN_add.Text = "Thêm";
-            BTN_add.UseVisualStyleBackColor = true;
+            BTN_add.UseVisualStyleBackColor = false;
             BTN_add.Click += BTN_add_Click;
             // 
             // BTN_delete
             // 
+            BTN_delete.BackColor = Color.White;
             BTN_delete.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
             BTN_delete.Location = new Point(125, 208);
             BTN_delete.Name = "BTN_delete";
             BTN_delete.Size = new Size(100, 35);
             BTN_delete.TabIndex = 10;
             BTN_delete.Text = "Xoá";
-            BTN_delete.UseVisualStyleBackColor = true;
+            BTN_delete.UseVisualStyleBackColor = false;
             BTN_delete.Click += BTN_delete_Click;
             // 
             // BTN_Change
             // 
+            BTN_Change.BackColor = Color.White;
             BTN_Change.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
             BTN_Change.Location = new Point(231, 208);
             BTN_Change.Name = "BTN_Change";
             BTN_Change.Size = new Size(100, 35);
             BTN_Change.TabIndex = 11;
             BTN_Change.Text = "Sửa";
-            BTN_Change.UseVisualStyleBackColor = true;
+            BTN_Change.UseVisualStyleBackColor = false;
             BTN_Change.Click += BTN_Change_Click;
             // 
-            // BNT_find
+            // BTN_find
             // 
-            BNT_find.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
-            BNT_find.Location = new Point(821, 208);
-            BNT_find.Name = "BNT_find";
-            BNT_find.Size = new Size(100, 35);
-            BNT_find.TabIndex = 12;
-            BNT_find.Text = "Tìm kiếm";
-            BNT_find.UseVisualStyleBackColor = true;
-            BNT_find.Click += BNT_find_Click;
+            BTN_find.BackColor = Color.White;
+            BTN_find.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
+            BTN_find.Location = new Point(821, 208);
+            BTN_find.Name = "BTN_find";
+            BTN_find.Size = new Size(100, 35);
+            BTN_find.TabIndex = 12;
+            BTN_find.Text = "Tìm kiếm";
+            BTN_find.UseVisualStyleBackColor = false;
+            BTN_find.Click += BNT_find_Click;
             // 
             // TB_find
             // 
@@ -294,23 +297,11 @@
             LB_VND.TabIndex = 21;
             LB_VND.Text = "VND";
             // 
-            // LB_getID
-            // 
-            LB_getID.AutoSize = true;
-            LB_getID.BackColor = SystemColors.Window;
-            LB_getID.Font = new Font("Segoe UI", 7.8F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            LB_getID.Location = new Point(394, 219);
-            LB_getID.Name = "LB_getID";
-            LB_getID.Size = new Size(193, 17);
-            LB_getID.TabIndex = 22;
-            LB_getID.Text = "Nhập ID / Tên sản phẩm cần tìm";
-            // 
             // Home
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(970, 722);
-            Controls.Add(LB_getID);
             Controls.Add(LB_VND);
             Controls.Add(TB_DVT);
             Controls.Add(comboBox_dvt);
@@ -319,7 +310,7 @@
             Controls.Add(TB_Name);
             Controls.Add(DGB_sanpham);
             Controls.Add(TB_find);
-            Controls.Add(BNT_find);
+            Controls.Add(BTN_find);
             Controls.Add(BTN_Change);
             Controls.Add(BTN_delete);
             Controls.Add(BTN_add);
@@ -351,7 +342,7 @@
         private Button BTN_add;
         private Button BTN_delete;
         private Button BTN_Change;
-        private Button BNT_find;
+        private Button BTN_find;
         private TextBox TB_find;
         private DataGridView DGB_sanpham;
         private TextBox TB_Name;
@@ -365,6 +356,5 @@
         private DataGridViewTextBoxColumn DVT;
         private TextBox TB_DVT;
         private Label LB_VND;
-        private Label LB_getID;
     }
 }
