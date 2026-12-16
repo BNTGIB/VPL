@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Reflection.Metadata;
 using System.Text;
-using static System.Net.Mime.MediaTypeNames;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DAL
 {
@@ -16,39 +14,16 @@ namespace DAL
 
         public static void Sql_Connect()
         {
-            try
-            {
-                if (conn == null)
-                {
-                    conn = new SqlConnection(connectionString);
-                }
-                if (conn.State != ConnectionState.Open)
-                {
-                    conn.Open();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw;
-            }
+            if (conn == null)
+                conn = new SqlConnection(connectionString);
+            
+            if (conn.State != ConnectionState.Open)
+                conn.Open();
         }
         public static void Sql_Disconnect()
         {
-            try
-            {
-                if (conn == null)
-                {
-                    return;
-                }
-                if (conn.State == ConnectionState.Open)
-                {
-                    conn.Close();
-                }
-            }
-            catch (SqlException ex)
-            {
-                throw;
-            }
+            if (conn != null && conn.State == ConnectionState.Open)
+                conn.Close();
         }
 
         public static DataTable Sql_SelectQuery(CommandType cmdType, string query, params SqlParameter[] parameters)
@@ -56,44 +31,24 @@ namespace DAL
             Sql_Connect();
 
             DataTable dt = new DataTable();
-            try
-            {
-                using var cmd = new SqlCommand(query, conn);
-                cmd.CommandType = cmdType;
-                if (parameters != null && parameters.Length > 0)
-                    cmd.Parameters.AddRange(parameters);
+            using var cmd = new SqlCommand(query, conn);
+            cmd.CommandType = cmdType;
+            if (parameters != null && parameters.Length > 0)
+                cmd.Parameters.AddRange(parameters);
 
-                using var reader = cmd.ExecuteReader();
-                dt.Load(reader);
-            }
-            catch (SqlException ex)
-            {
-                throw;
-            }
-
+            using var reader = cmd.ExecuteReader();
+            dt.Load(reader);
             return dt;
-
         }
 
         public static int Sql_NonQuery(CommandType cmdType, string query, params SqlParameter[] parameters)
         {
             Sql_Connect();
-
-            try
-            {
-                using var cmd = new SqlCommand(query, conn);
-                cmd.CommandType = cmdType;
-                if (parameters != null && parameters.Length > 0)
-                    cmd.Parameters.AddRange(parameters);
-
-                return cmd.ExecuteNonQuery();
-            }
-            catch (SqlException ex)
-            {
-                throw;
-            }
-
-            return 0;
+            using var cmd = new SqlCommand(query, conn);
+            cmd.CommandType = cmdType;
+            if (parameters != null && parameters.Length > 0)
+                cmd.Parameters.AddRange(parameters);
+            return cmd.ExecuteNonQuery();
         }
 
     }
