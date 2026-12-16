@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5A45469F-2CAA-48A9-A207-D9C1FC531FB8}|BLL\\BLL.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bll\\sanphambll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A45469F-2CAA-48A9-A207-D9C1FC531FB8}|BLL\\BLL.csproj|solutionrelative:bll\\sanphambll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\dal\\sqlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|solutionrelative:dal\\sqlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\dal\\sanphamdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|solutionrelative:dal\\sanphamdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\dal\\sqlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5F399F67-0DEE-4139-908E-7F8B4C8509CB}|DAL\\DAL.csproj|solutionrelative:dal\\sqlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|solutionrelative:bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|solutionrelative:bt_lab1\\home.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|solutionrelative:bt_lab1\\detail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5A45469F-2CAA-48A9-A207-D9C1FC531FB8}|BLL\\BLL.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bll\\sanphambll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A45469F-2CAA-48A9-A207-D9C1FC531FB8}|BLL\\BLL.csproj|solutionrelative:bll\\sanphambll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{D00435D5-4EDB-8594-D438-360241D15460}|BT_LAB1\\UI.csproj|d:\\c#\\vpl\\lab\\bt_lab1\\bt_lab1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -34,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 230,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
@@ -44,7 +44,7 @@
               "RelativeDocumentMoniker": "BT_LAB1\\Home.cs",
               "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs",
               "RelativeToolTip": "BT_LAB1\\Home.cs",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAuwHgAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAuwHoAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:46:09.933Z",
               "IsPinned": true,
@@ -52,13 +52,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "Detail.cs",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Detail.cs",
               "RelativeDocumentMoniker": "BT_LAB1\\Detail.cs",
               "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Detail.cs",
               "RelativeToolTip": "BT_LAB1\\Detail.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAgwFEAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAADEAAAAAAAAAAAA1wEQAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T09:09:00.968Z",
               "IsPinned": true,
@@ -66,12 +66,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "SanPhamBLL.cs",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BLL\\SanPhamBLL.cs",
               "RelativeDocumentMoniker": "BLL\\SanPhamBLL.cs",
-              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BLL\\SanPhamBLL.cs*",
-              "RelativeToolTip": "BLL\\SanPhamBLL.cs*",
+              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BLL\\SanPhamBLL.cs",
+              "RelativeToolTip": "BLL\\SanPhamBLL.cs",
               "ViewState": "AgIAAIwAAAAAAAAAAAAswJ4AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:47:04.394Z",
@@ -100,13 +100,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "SqlHelper.cs",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\DAL\\SqlHelper.cs",
               "RelativeDocumentMoniker": "DAL\\SqlHelper.cs",
               "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\DAL\\SqlHelper.cs",
               "RelativeToolTip": "DAL\\SqlHelper.cs",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAgwEEAAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABMAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T09:19:36.19Z",
               "EditorCaption": ""
@@ -130,9 +130,9 @@
               "Title": "SanPhamDAL.cs",
               "DocumentMoniker": "D:\\C#\\VPL\\LAB\\BT_LAB1\\DAL\\SanPhamDAL.cs",
               "RelativeDocumentMoniker": "DAL\\SanPhamDAL.cs",
-              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\DAL\\SanPhamDAL.cs*",
-              "RelativeToolTip": "DAL\\SanPhamDAL.cs*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA8AAAArAAAAAAAAAA==",
+              "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\DAL\\SanPhamDAL.cs",
+              "RelativeToolTip": "DAL\\SanPhamDAL.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwE0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:59:44.368Z",
               "EditorCaption": ""

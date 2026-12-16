@@ -115,7 +115,7 @@ namespace BT_LAB1
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(err))
+                    if (!string.IsNullOrWhiteSpace(err))
                     {
                         ShowWarning(err);
                         return;
@@ -142,7 +142,7 @@ namespace BT_LAB1
                     }
                     else
                     {
-                        if (!string.IsNullOrEmpty(err))
+                        if (!string.IsNullOrWhiteSpace(err))
                         {
                             ShowWarning(err);
                         }
@@ -174,7 +174,7 @@ namespace BT_LAB1
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(err))
+                    if (!string.IsNullOrWhiteSpace(err))
                     {
                         ShowWarning(err);
                     }
@@ -226,7 +226,7 @@ namespace BT_LAB1
         {
             if (DGB_sanpham.SelectedRows.Count > 0)
             {
-                Detail detail = new Detail(DGB_sanpham.SelectedRows[0]);
+                Detail detail = new Detail(TB_ID.Text);
                 Hide();
                 detail.ShowDialog();
                 Show();

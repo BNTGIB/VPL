@@ -53,9 +53,9 @@ namespace BLL
             try
             {
                 int count_null = 0;
-                if (string.IsNullOrEmpty(Name)) count_null++;
-                if (string.IsNullOrEmpty(Price)) count_null++;
-                if (string.IsNullOrEmpty(sl)) count_null++;
+                if (string.IsNullOrWhiteSpace(Name)) count_null++;
+                if (string.IsNullOrWhiteSpace(Price)) count_null++;
+                if (string.IsNullOrWhiteSpace(sl)) count_null++;
 
                 if (count_null >= 3)
                 {
@@ -82,9 +82,9 @@ namespace BLL
                         SL = Convert.ToInt32(sl),
                         DVT = dvt.Trim()
                     };
-                    err = "Thêm sản phẩm thành công!";
-                    SanPhamrDAL.AddItem(sp);
-                    return true;
+                    bool success = SanPhamrDAL.AddItem(sp);
+                    err = success ? "Thêm sản phẩm thành công!" : "Thêm sản phẩm thành công!";
+                    return success;
                 }
             }
             catch (Exception e)
@@ -99,9 +99,9 @@ namespace BLL
             try
             {
                 int count_null = 0;
-                if (string.IsNullOrEmpty(Name)) count_null++;
-                if (string.IsNullOrEmpty(Price)) count_null++;
-                if (string.IsNullOrEmpty(sl)) count_null++;
+                if (string.IsNullOrWhiteSpace(Name)) count_null++;
+                if (string.IsNullOrWhiteSpace(Price)) count_null++;
+                if (string.IsNullOrWhiteSpace(sl)) count_null++;
 
                 if (count_null >= 3)
                 {
@@ -128,8 +128,10 @@ namespace BLL
                         SL = Convert.ToInt32(sl),
                         DVT = dvt.Trim()
                     };
-                    err = "Sửa sản phẩm thành công!";
-                    return SanPhamrDAL.UpdateItem(sp);
+
+                    bool success = SanPhamrDAL.UpdateItem(sp);
+                    err = success ? "Sửa sản phẩm thành công!" : "Sửa sản phẩm không thành công!";
+                    return success;
 
                 }
             }
@@ -144,8 +146,9 @@ namespace BLL
         {
             try
             {
-                err = "Xoá sản phẩm thành công!";
-                return SanPhamrDAL.DeleteItem(ID.Trim());
+                bool success = SanPhamrDAL.DeleteItem(ID.Trim());
+                err = success ? "Xoá sản phẩm thành công!" : "Xoá sản phẩm không thành công!";
+                return success;
             }
             catch (Exception e)
             {

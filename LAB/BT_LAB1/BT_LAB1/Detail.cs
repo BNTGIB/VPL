@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using BLL;
-using DTO;
 
 namespace BT_LAB1
 {
@@ -14,10 +13,10 @@ namespace BT_LAB1
     {
         string CurrentID;
         bool IsUpdate = false;
-        public Detail(DataGridViewRow row)
+        public Detail(string id)
         {
             InitializeComponent();
-            CurrentID = row.Cells[0].Value.ToString();
+            CurrentID = id;
 
         }
         //ShowMessage
@@ -59,6 +58,11 @@ namespace BT_LAB1
         private void LoadItem()
         {
             DataTable dt = SanPhamBLL.FindItem(CurrentID, out string err);
+            if (err != "")
+            {
+                ShowWarning(err);
+                return;
+            }
 
             textBox_MaSP.Text = dt.Rows[0][0].ToString();
             textBox_TenSP.Text = dt.Rows[0][1].ToString();
@@ -88,7 +92,7 @@ namespace BT_LAB1
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(err))
+                    if (!string.IsNullOrWhiteSpace(err))
                     {
                         ShowWarning(err);
                         return;
