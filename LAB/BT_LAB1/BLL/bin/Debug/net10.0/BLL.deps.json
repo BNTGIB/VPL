@@ -8,6 +8,8 @@
     ".NETCoreApp,Version=v10.0": {
       "BLL/1.0.0": {
         "dependencies": {
+          "DAL": "1.0.0",
+          "DTO": "1.0.0",
           "Microsoft.Bcl.Cryptography": "11.0.1",
           "Microsoft.Data.SqlClient": "8.0.0"
         },
@@ -301,6 +303,27 @@
             "fileVersion": "10.0.1526.53008"
           }
         }
+      },
+      "DAL/1.0.0": {
+        "dependencies": {
+          "DTO": "1.0.0",
+          "Microsoft.Bcl.Cryptography": "11.0.1",
+          "Microsoft.Data.SqlClient": "8.0.0"
+        },
+        "runtime": {
+          "DAL.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "DTO/1.0.0": {
+        "runtime": {
+          "DTO.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -428,6 +451,16 @@
       "sha512": "sha512-3hkp+OP+GMUhMx77aPz1t40ClF3Prmh/NklskUy1KkZHfqriOdXBFRu8j9mDhp42GhB3yKnSfXaYunoUy/kADw==",
       "path": "system.threading.ratelimiting/10.0.15",
       "hashPath": "system.threading.ratelimiting.10.0.15.nupkg.sha512"
+    },
+    "DAL/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DTO/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     }
   }
 }

@@ -1,6 +1,4 @@
-﻿using DAL;
-using Microsoft.Data.SqlClient;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -120,10 +118,12 @@ namespace BT_LAB1
                     if (!string.IsNullOrEmpty(err))
                     {
                         ShowWarning(err);
+                        return;
                     }
                 }
-                Lock_TextBox();
                 isAdding = false;
+                Lock_TextBox();
+                loadGrid();
                 UnLockAllButton();
                 BTN_add.BackColor = Color.White;
             }

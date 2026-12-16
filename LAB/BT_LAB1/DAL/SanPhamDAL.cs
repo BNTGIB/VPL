@@ -13,7 +13,7 @@ namespace DAL
     {
         public static DataTable GetAll()
         {
-            DataTable dt = null;
+            DataTable dt = new DataTable();
             string query = "sp_GetAll";
             dt = SqlHelper.Sql_SelectQuery(CommandType.StoredProcedure, query);
             return dt;
@@ -21,22 +21,13 @@ namespace DAL
 
         public static DataTable FindItem( string text )
         {
-            DataTable dt = null;
+            DataTable dt = new DataTable();
             string query = "sp_Find";
 
             dt = SqlHelper.Sql_SelectQuery(CommandType.StoredProcedure,query,
                                            new SqlParameter {ParameterName = "@text", Value = text});
             return dt;
         }
-        
-        public static bool Exists(string id)
-        {
-            string query = "sp_ExistsID";
-            int n = SqlHelper.Sql_NonQuery(CommandType.StoredProcedure, query,
-                                           new SqlParameter { ParameterName = "@id", Value = id });
-            return n > 0;
-        }
-
         public static bool AddItem(SanPham sp)
         {
 

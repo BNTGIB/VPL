@@ -1,16 +1,17 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Reflection.Metadata;
 using System.Text;
-using Microsoft.Data.SqlClient;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DAL
 {
     internal class SqlHelper
     {
-        private static string connectionString = @"Data Source=DESKTOP-BM7LET6\SQLEXPRESS;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
-
+        private static string connectionString = @"Data Source=DESKTOP-BM7LET6\SQLEXPRESS;Initial Catalog=QLSANPHAM;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
         private static SqlConnection conn { get; set; }
 
         public static void Sql_Connect()
@@ -54,7 +55,7 @@ namespace DAL
         {
             Sql_Connect();
 
-            DataTable dt = null;
+            DataTable dt = new DataTable();
             try
             {
                 using var cmd = new SqlCommand(query, conn);

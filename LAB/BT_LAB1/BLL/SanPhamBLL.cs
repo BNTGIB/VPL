@@ -29,8 +29,8 @@ namespace BLL
             }
             catch (Exception e)
             {
-                err ="Lỗi" + e.Message;
-                return null;
+                err ="Lỗi: " + e.Message;
+                return new DataTable();
             }
         }
 
@@ -43,8 +43,8 @@ namespace BLL
             }
             catch (Exception e)
             {
-                err = "Lỗi" + e.Message;
-                return null;
+                err = "Lỗi: " + e.Message;
+                return new DataTable();
             }
         }
 
@@ -89,7 +89,7 @@ namespace BLL
             }
             catch (Exception e)
             {
-                err = "Lỗi" + e.Message;
+                err = "Lỗi: " + e.Message;
                 return false;
             }
         }
@@ -135,7 +135,7 @@ namespace BLL
             }
             catch (Exception e)
             {
-                err = "Lỗi" + e.Message;
+                err = "Lỗi: " + e.Message;
                 return false;
             }
         }
@@ -149,14 +149,14 @@ namespace BLL
             }
             catch (Exception e)
             {
-                err = "Lỗi" + e.Message;
+                err = "Lỗi: " + e.Message;
                 return false;
             }
         }
 
         private static int Check(string ID, string Price, string sl)
         {
-            if (FindItem(ID,out string err) != null) return 0;
+            if (FindItem(ID,out string err).Rows.Count > 0) return 0;
             if (!Decimal.TryParse(Price, out decimal num1)) return 1;
             if (!int.TryParse(sl, out int num2)) return 2;
             return 3;
