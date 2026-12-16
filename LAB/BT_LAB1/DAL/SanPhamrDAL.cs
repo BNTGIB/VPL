@@ -9,7 +9,7 @@ using DTO;
 
 namespace DAL
 {
-    public class SanPhamrDAL
+    public static class SanPhamrDAL
     {
         public static DataTable GetAll()
         {
@@ -19,7 +19,7 @@ namespace DAL
             return dt;
         }
 
-        public static DataTable SelectItem( string text )
+        public static DataTable FindItem( string text )
         {
             DataTable dt = null;
             string query = "sp_Find";
