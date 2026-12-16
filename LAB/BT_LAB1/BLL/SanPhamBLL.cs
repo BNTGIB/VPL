@@ -39,10 +39,6 @@ namespace BLL
             err = "";
             try
             {
-                if (string.IsNullOrEmpty(text))
-                {
-                    return null;
-                }
                 return SanPhamrDAL.FindItem(text.Trim());
             }
             catch (Exception e)
@@ -87,7 +83,8 @@ namespace BLL
                         DVT = dvt.Trim()
                     };
                     err = "Thêm sản phẩm thành công!";
-                    return SanPhamrDAL.AddItem(sp);
+                    SanPhamrDAL.AddItem(sp);
+                    return true;
                 }
             }
             catch (Exception e)

@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using DAL;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,32 +8,20 @@ using System.Drawing;
 using System.Drawing.Printing;
 using System.Text;
 using System.Windows.Forms;
+using BLL;
 
 namespace BT_LAB1
 {
     public partial class Home : Form
     {
-        //SELECT_ITEM
-        private bool selectItem(string text)
+        //ShowMessage
+        private void ShowInfomation(string message)
         {
-            try
-            {
-                DataTable dt = QuanlySanpham.SelectItem(text);
-                if (dt.Rows.Count > 0)
-                {
-                    DGB_sanpham.DataSource = dt;
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
+            MessageBox.Show(message,"Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        private void ShowWarning(string message)
+        {
+            MessageBox.Show(message, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         //LOCK_TEXT_BOX
         private void Lock_TextBox()
@@ -80,21 +69,6 @@ namespace BT_LAB1
         bool isAdding = false;
         bool isEdit = false;
 
-        //  LOAD
-        private void loadGrid()
-        {
-            try
-            {
-                DGB_sanpham.DataSource = null;
-                DGB_sanpham.DataSource = QuanlySanpham.GetAll();
-                DGB_sanpham.ClearSelection();
-            }
-
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
         public Home()
         {
             InitializeComponent();
@@ -110,82 +84,48 @@ namespace BT_LAB1
             Lock_TextBox();
 
         }
+        //LOAD
+        private void loadGrid()
+        {
+            DGB_sanpham.DataSource = null;
+            DGB_sanpham.DataSource = SanPhamBLL.GetAll(out string err);
+            DGB_sanpham.ClearSelection();
+            if (err != "")
+                ShowWarning(err);
+        }
         //ADD
         private void BTN_add_Click(object sender, EventArgs e)
         {
             if (isEdit) return;
             if (!isAdding)
             {
-                MessageBox.Show("Nhập thông tin sản phẩm mới!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 isAdding = true;
+                ShowInfomation("Nhập thông tin sản phẩm mới!");
                 LockAllButtonExcept(BTN_add);
                 UnLock_TextBox();
 
-                TB_ID.Text = QuanlySanpham.NewID();
-                TB_Name.Text = TB_Price.Text = TB_SL.Text = "";
+                Clear_TextBox();
+                TB_ID.Text = SanPhamBLL.NewID();
                 BTN_add.BackColor = SystemColors.ActiveCaption;
             }
             else
             {
-                int cout_Null = 0;
-                if (TB_Name.Text == "") cout_Null++;
-                if (TB_Price.Text == "") cout_Null++;
-                if (TB_SL.Text == "") cout_Null++;
-
-                if (cout_Null < 3 && cout_Null > 0)
+                bool success = SanPhamBLL.AddItem(TB_ID.Text, TB_Name.Text, TB_Price.Text, TB_SL.Text, comboBox_dvt.SelectedItem.ToString(), out string err);
+                if (success)
                 {
-                    MessageBox.Show("Vui lòng nhập đủ thông tin!", "Thông báo!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    ShowInfomation(err);
                 }
-                else if (cout_Null <= 0)
+                else
                 {
-                    try
+                    if (!string.IsNullOrEmpty(err))
                     {
-                        bool executeSuccess = QuanlySanpham.AddItem(new SanPham
-                        {
-                            MaSP = TB_ID.Text.Trim(),
-                            TenSP = TB_Name.Text,
-                            DonGia = TB_Price.Text,
-                            SL = Convert.ToInt32(TB_SL.Text.Trim()),
-                            DVT = comboBox_dvt.SelectedItem.ToString()
-                        });
-
-                        if (executeSuccess)
-                            MessageBox.Show("Thêm sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        else
-                            MessageBox.Show("Thêm sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        loadGrid();
-                        Lock_TextBox();
-                    }
-                    catch (SqlException ex)
-                    {
-                        MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ShowWarning(err);
                     }
                 }
                 Lock_TextBox();
                 isAdding = false;
                 UnLockAllButton();
                 BTN_add.BackColor = Color.White;
-            }
-        }
-        //DELETE
-        private void DeleteItem(string ID)
-        {
-            try
-            {
-                bool executeSuccess = QuanlySanpham.DeleteItem(ID);
-                if (executeSuccess)
-                {
-                    MessageBox.Show("Xoá sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Clear_TextBox();
-                }
-                else
-                    MessageBox.Show("Xoá sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
         //DELETE_CLICK
@@ -195,7 +135,18 @@ namespace BT_LAB1
             {
                 foreach (DataGridViewRow row in DGB_sanpham.SelectedRows)
                 {
-                    DeleteItem(row.Cells["MaSP"].Value.ToString());
+                    bool success = SanPhamBLL.DeleteItem(row.Cells["MaSP"].Value.ToString(), out string err);
+                    if (success)
+                    {
+                        ShowInfomation(err);
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(err))
+                        {
+                            ShowWarning(err);
+                        }
+                    }
                 }
                 loadGrid();
             }
@@ -216,37 +167,16 @@ namespace BT_LAB1
             }
             else
             {
-                int cout_Null = 0;
-                if (TB_Name.Text == "") cout_Null++;
-                if (TB_Price.Text == "") cout_Null++;
-                if (TB_SL.Text == "") cout_Null++;
-
-                if (cout_Null > 0)
+                bool success = SanPhamBLL.UpdateItem(TB_ID.Text, TB_Name.Text, TB_Price.Text, TB_SL.Text, comboBox_dvt.SelectedItem.ToString(), out string err);
+                if (success)
                 {
-                    MessageBox.Show("Vui lòng không để trống thông tin!", "Thông báo!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    ShowInfomation(err);
                 }
                 else
                 {
-                    try
+                    if (!string.IsNullOrEmpty(err))
                     {
-                        bool executeSuccess = QuanlySanpham.UpdateItem(new SanPham
-                        {
-                            MaSP = TB_ID.Text.Trim(),
-                            TenSP = TB_Name.Text,
-                            DonGia = TB_Price.Text,
-                            SL = Convert.ToInt32(TB_SL.Text.Trim()),
-                            DVT = comboBox_dvt.SelectedItem.ToString()
-                        });
-                        if (executeSuccess)
-                            MessageBox.Show("Sửa sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        else
-                            MessageBox.Show("Sửa sản phẩm không thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        loadGrid();
-                    }
-                    catch (SqlException ex)
-                    {
-                        MessageBox.Show("Lỗi: " + ex.ToString(), "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        ShowWarning(err);
                     }
                 }
                 Lock_TextBox();
@@ -260,14 +190,14 @@ namespace BT_LAB1
         {
             if (TB_find.Text != "")
             {
-                if (selectItem(TB_find.Text))
+                DGB_sanpham.DataSource = null;
+                DGB_sanpham.DataSource = SanPhamBLL.FindItem(TB_find.Text, out string err);
+                DGB_sanpham.ClearSelection();
+                if (err != "")
                 {
-                    MessageBox.Show("Đã tìm thấy sản phẩm " + TB_find.Text, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("Không tìm thấy sản phẩm: " + TB_find.Text, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                    ShowWarning(err);
+                    loadGrid();
+                }     
             }
         }
         private void TB_find_TextChanged(object sender, EventArgs e)
