@@ -2,7 +2,7 @@
   "version": 4,
   "targets": {
     "net10.0-windows": {
-      "Microsoft.Bcl.Cryptography/10.0.15": {
+      "Microsoft.Bcl.Cryptography/11.0.1": {
         "type": "package",
         "compile": {
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {
@@ -15,7 +15,7 @@
           }
         },
         "build": {
-          "buildTransitive/net8.0/_._": {}
+          "buildTransitive/net10.0/_._": {}
         }
       },
       "Microsoft.Data.SqlClient/8.0.0": {
@@ -312,37 +312,76 @@
         "build": {
           "buildTransitive/net8.0/_._": {}
         }
+      },
+      "BLL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "DAL": "1.0.0",
+          "DTO": "1.0.0",
+          "Microsoft.Bcl.Cryptography": "11.0.1",
+          "Microsoft.Data.SqlClient": "8.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BLL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BLL.dll": {}
+        }
+      },
+      "DAL/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "DTO": "1.0.0",
+          "Microsoft.Bcl.Cryptography": "11.0.1",
+          "Microsoft.Data.SqlClient": "8.0.0"
+        },
+        "compile": {
+          "bin/placeholder/DAL.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/DAL.dll": {}
+        }
+      },
+      "DTO/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/DTO.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/DTO.dll": {}
+        }
       }
     }
   },
   "libraries": {
-    "Microsoft.Bcl.Cryptography/10.0.15": {
-      "sha512": "hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A==",
+    "Microsoft.Bcl.Cryptography/11.0.1": {
+      "sha512": "FC0dFwWQH1P+oaCaHLT0pBYqzkHxEK0O7Ad1faVKx480/BFVw1t3a7q5pmWPVH/DqOsV8F+G+/BViy4oisbTAg==",
       "type": "package",
-      "path": "microsoft.bcl.cryptography/10.0.15",
+      "path": "microsoft.bcl.cryptography/11.0.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "PACKAGE.md",
         "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net10.0/_._",
         "buildTransitive/net461/Microsoft.Bcl.Cryptography.targets",
         "buildTransitive/net462/_._",
-        "buildTransitive/net8.0/_._",
         "buildTransitive/netcoreapp2.0/Microsoft.Bcl.Cryptography.targets",
         "lib/net10.0/Microsoft.Bcl.Cryptography.dll",
         "lib/net10.0/Microsoft.Bcl.Cryptography.xml",
+        "lib/net11.0/Microsoft.Bcl.Cryptography.dll",
+        "lib/net11.0/Microsoft.Bcl.Cryptography.xml",
         "lib/net462/Microsoft.Bcl.Cryptography.dll",
         "lib/net462/Microsoft.Bcl.Cryptography.xml",
-        "lib/net8.0/Microsoft.Bcl.Cryptography.dll",
-        "lib/net8.0/Microsoft.Bcl.Cryptography.xml",
-        "lib/net9.0/Microsoft.Bcl.Cryptography.dll",
-        "lib/net9.0/Microsoft.Bcl.Cryptography.xml",
         "lib/netstandard2.0/Microsoft.Bcl.Cryptography.dll",
         "lib/netstandard2.0/Microsoft.Bcl.Cryptography.xml",
         "lib/netstandard2.1/Microsoft.Bcl.Cryptography.dll",
         "lib/netstandard2.1/Microsoft.Bcl.Cryptography.xml",
-        "microsoft.bcl.cryptography.10.0.15.nupkg.sha512",
+        "microsoft.bcl.cryptography.11.0.1.nupkg.sha512",
         "microsoft.bcl.cryptography.nuspec",
         "useSharedDesignerContext.txt"
       ]
@@ -771,11 +810,26 @@
         "system.threading.ratelimiting.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "BLL/1.0.0": {
+      "type": "project",
+      "path": "../BLL/BLL.csproj",
+      "msbuildProject": "../BLL/BLL.csproj"
+    },
+    "DAL/1.0.0": {
+      "type": "project",
+      "path": "../DAL/DAL.csproj",
+      "msbuildProject": "../DAL/DAL.csproj"
+    },
+    "DTO/1.0.0": {
+      "type": "project",
+      "path": "../DTO/DTO.csproj",
+      "msbuildProject": "../DTO/DTO.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0-windows": [
-      "Microsoft.Data.SqlClient >= 8.0.0"
+      "BLL >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -784,9 +838,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\BT_LAB1.csproj",
-      "projectName": "BT_LAB1",
-      "projectPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\BT_LAB1.csproj",
+      "projectUniqueName": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\UI.csproj",
+      "projectName": "UI",
+      "projectPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\UI.csproj",
       "packagesPath": "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\",
       "outputPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\obj\\",
       "projectStyle": "PackageReference",
@@ -805,7 +859,11 @@
         "net10.0-windows": {
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
-          "projectReferences": {}
+          "projectReferences": {
+            "D:\\C#\\VPL\\LAB\\BT_LAB1\\BLL\\BLL.csproj": {
+              "projectPath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BLL\\BLL.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
@@ -824,12 +882,6 @@
       "net10.0-windows": {
         "framework": "net10.0-windows7.0",
         "targetAlias": "net10.0-windows",
-        "dependencies": {
-          "Microsoft.Data.SqlClient": {
-            "target": "Package",
-            "version": "[8.0.0, )"
-          }
-        },
         "imports": [
           "net461",
           "net462",

@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "z/7NlCeYHMM=",
+  "dgSpecHash": "1IiIYE/u9y8=",
   "success": true,
-  "projectFilePath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\BT_LAB1.csproj",
+  "projectFilePath": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\UI.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.15\\microsoft.bcl.cryptography.10.0.15.nupkg.sha512",
+    "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\microsoft.bcl.cryptography\\11.0.1\\microsoft.bcl.cryptography.11.0.1.nupkg.sha512",
     "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\microsoft.data.sqlclient\\8.0.0\\microsoft.data.sqlclient.8.0.0.nupkg.sha512",
     "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\microsoft.data.sqlclient.extensions.abstractions\\8.0.0\\microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\ACER NITRO V 15\\.nuget\\packages\\microsoft.data.sqlclient.internal.logging\\8.0.0\\microsoft.data.sqlclient.internal.logging.8.0.0.nupkg.sha512",

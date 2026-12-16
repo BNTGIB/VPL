@@ -1,3 +1,14 @@
 <Solution>
-  <Project Path="BT_LAB1/BT_LAB1.csproj" />
+  <Project Path="BLL/BLL.csproj" Id="5a45469f-2caa-48a9-a207-d9c1fc531fb8">
+    <BuildDependency Project="DAL/DAL.csproj" />
+    <BuildDependency Project="DTO/DTO.csproj" />
+  </Project>
+  <Project Path="BT_LAB1/UI.csproj">
+    <BuildDependency Project="BLL/BLL.csproj" />
+    <BuildDependency Project="DTO/DTO.csproj" />
+  </Project>
+  <Project Path="DAL/DAL.csproj" Id="5f399f67-0dee-4139-908e-7f8b4c8509cb">
+    <BuildDependency Project="DTO/DTO.csproj" />
+  </Project>
+  <Project Path="DTO/DTO.csproj" Id="2557111d-7200-4a26-a9e7-e1a60a607b31" />
 </Solution>

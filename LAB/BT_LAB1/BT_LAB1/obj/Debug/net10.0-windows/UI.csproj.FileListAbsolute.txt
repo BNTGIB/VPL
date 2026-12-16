@@ -1,0 +1,9 @@
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\BT_LAB1.Detail.resources
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\BT_LAB1.Home.resources
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\BT_LAB1.Login.resources
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.csproj.GenerateResource.cache
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.GeneratedMSBuildEditorConfig.editorconfig
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.AssemblyInfoInputs.cache
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.AssemblyInfo.cs
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.csproj.CoreCompileInputs.cache
+D:\C#\VPL\LAB\BT_LAB1\BT_LAB1\obj\Debug\net10.0-windows\UI.sourcelink.json
