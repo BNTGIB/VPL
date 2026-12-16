@@ -1,0 +1,16 @@
+D:\C#\VPL\QuanLySanPham\DAL\bin\Debug\net10.0\DAL.deps.json
+D:\C#\VPL\QuanLySanPham\DAL\bin\Debug\net10.0\DAL.dll
+D:\C#\VPL\QuanLySanPham\DAL\bin\Debug\net10.0\DAL.pdb
+D:\C#\VPL\QuanLySanPham\DAL\bin\Debug\net10.0\DTO.dll
+D:\C#\VPL\QuanLySanPham\DAL\bin\Debug\net10.0\DTO.pdb
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.csproj.AssemblyReference.cache
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.AssemblyInfoInputs.cache
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.AssemblyInfo.cs
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.csproj.CoreCompileInputs.cache
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.sourcelink.json
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.csproj.Up2Date
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.dll
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\refint\DAL.dll
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\DAL.pdb
+D:\C#\VPL\QuanLySanPham\DAL\obj\Debug\net10.0\ref\DAL.dll

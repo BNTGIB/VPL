@@ -44,7 +44,7 @@
               "RelativeDocumentMoniker": "BT_LAB1\\Home.cs",
               "ToolTip": "D:\\C#\\VPL\\LAB\\BT_LAB1\\BT_LAB1\\Home.cs",
               "RelativeToolTip": "BT_LAB1\\Home.cs",
-              "ViewState": "AgIAANIAAAAAAAAAAAAYwOUAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAANIAAAAAAAAAAAA1wO0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:46:09.933Z",
               "IsPinned": true,
@@ -61,8 +61,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T09:09:00.968Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -75,8 +74,7 @@
               "ViewState": "AgIAAAoAAAAAAAAAAAAQwKEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:47:04.394Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -108,8 +106,7 @@
               "RelativeToolTip": "DAL\\SqlHelper.cs",
               "ViewState": "AgIAABUAAAAAAAAAAAAYwBMAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T09:19:36.19Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T09:19:36.19Z"
             },
             {
               "$type": "Document",
@@ -121,8 +118,7 @@
               "RelativeToolTip": "BT_LAB1\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T09:19:26.133Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T09:19:26.133Z"
             },
             {
               "$type": "Document",
@@ -134,8 +130,7 @@
               "RelativeToolTip": "DAL\\SanPhamDAL.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T08:59:44.368Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T08:59:44.368Z"
             }
           ]
         }
